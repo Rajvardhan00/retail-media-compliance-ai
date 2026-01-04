@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Environments
+.venv/
+venv/
+env/
+.conda/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Models (DO NOT COMMIT)
+models/*.pth
+models/*.pt
+
+# Outputs
+outputs/
+creatives/
+data/
+
+# Logs
+*.log
