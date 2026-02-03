@@ -1,90 +1,115 @@
-Retail Media Compliance AI
+# Retail Media Compliance AI
 
-This repository contains a machine learning system designed to evaluate whether a retail advertisement creative complies with predefined media guidelines. The solution includes a Streamlit-based web interface and a PyTorch classification model.
+## Overview
 
-Features
+Retail Media Compliance AI is a machine learning–based system designed to evaluate whether a retail advertisement creative complies with predefined media and branding guidelines.
+The solution combines a deep learning image classification model with an interactive Streamlit web interface for compliance evaluation and demonstration.
 
-Image-based compliance classification
+This project is intended for educational, analytical, and internal compliance use cases and can be extended for production deployment.
 
-Confidence scoring for each prediction
+---
 
-Streamlit web application for user interaction
+## Key Features
 
-Modular codebase suitable for extension and integration
+- Image-based compliance classification for retail advertisements
+- Confidence scoring for each prediction
+- Interactive Streamlit web application
+- Modular and extensible codebase
+- Deep learning model based on a ResNet architecture
+- Clear separation of model, application, and configuration layers
 
-ResNet-based deep learning architecture
+---
 
-Project Structure
+## Project Structure
+
 retail-media-compliance-ai/
 │
 ├── models/
-│   └── checkpoint_best.pth          # Trained model weights
+│ └── checkpoint_best.pth # Trained model weights
 │
 ├── src/
-│   └── model.py                     # ComplianceModel definition
+│ └── model.py # ComplianceModel definition
 │
-├── streamlit_app.py                 # Streamlit UI application
-├── requirements.txt                 # Project dependencies
-└── README.md                        # Documentation
+├── streamlit_app.py # Streamlit web application
+├── requirements.txt # Project dependencies
+└── README.md # Project documentation
 
-Model Overview
 
-The ComplianceModel uses a pre-trained ResNet backbone adapted for binary classification.
-It outputs a probability score representing the likelihood of compliance.
+---
 
-Installation
+## Model Description
 
-Follow the instructions below to run the application locally.
+The system uses a ComplianceModel built on a pre-trained ResNet backbone, adapted for binary image classification.
 
-1. Clone the repository
+- Input: Retail advertisement image
+- Output:
+  - Compliance classification (Approved / Rejected)
+  - Probability score representing confidence of compliance
+
+The model is optimized for inference and loaded dynamically at runtime.
+
+---
+
+## Installation
+
+### 1. Clone the Repository
+
 git clone https://github.com/yourusername/retail-media-compliance-ai.git
 cd retail-media-compliance-ai
 
-2. Create and activate a conda environment
+
+### 2. Create and Activate a Conda Environment
+
 conda create -n retailai python=3.10
 conda activate retailai
 
-3. Install dependencies
+
+### 3. Install Dependencies
+
 pip install -r requirements.txt
 
-4. Verify model placement
 
-Ensure that the following file exists:
+### 4. Verify Model Checkpoint
+
+Ensure the trained model file exists at the following path:
 
 models/checkpoint_best.pth
 
 
 The checkpoint must match the architecture defined in src/model.py.
 
-Running the Application
+---
 
-Launch the Streamlit interface:
+## Running the Application
+
+Start the Streamlit application using the command below:
 
 streamlit run streamlit_app.py
 
 
-Once started, the application will open in a web browser.
+Once launched, the application will open in your default web browser.
 
-Usage Instructions
+---
 
-Upload any retail advertisement image (JPG, JPEG, PNG).
+## Usage Instructions
 
-Click Run Compliance Check.
+1. Upload a retail advertisement image (JPG, JPEG, or PNG).
+2. Click Run Compliance Check.
+3. The system will display:
+   - Compliance decision (Approved or Rejected)
+   - Confidence score (range: 0 to 1)
 
-The model will output:
+---
 
-Compliance prediction (Approved or Rejected)
+## Notes and Limitations
 
-Confidence score (0–1 range)
+- The model must be trained using the same architecture used during deployment.
+- Any changes to the ComplianceModel require retraining and updating the checkpoint file.
+- This system is intended for internal evaluation and demonstration purposes.
+- Production deployment would require additional validation, monitoring, and governance controls.
 
-Notes
+---
 
-The model must be trained using the same architecture used in deployment.
+## License
 
-If modifying the ComplianceModel architecture, the checkpoint file must be retrained or updated accordingly.
-
-The system is intended for internal evaluation and may be extended for production use.
-
-License
-
-This project is for educational and internal demonstration purposes.
+This project is provided for educational and internal demonstration purposes only.
